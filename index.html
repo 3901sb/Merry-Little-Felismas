@@ -281,7 +281,7 @@ h1 .w{display:inline-block;animation:wave 2.4s ease-in-out infinite;animation-de
   <div class="k row" style="justify-content:center;margin-top:8px">
     <button class="btn ghost sm" id="again">ดูใหม่</button>
   </div>
-  <p class="k small end" style="text-align:center">หรือกดค้างที่การ์ดเพื่อเซฟรูป ❅</p>
+  <p class="k small end" style="text-align:center">กด “บันทึกรูป” ก่อน แล้วค่อยกดโพสต์ลง X<br>จะได้แนบรูปการ์ดในโพสต์ได้ ❅</p>
 </section>
 
 <button class="tap l" id="prev" aria-label="หน้าก่อนหน้า"></button>
@@ -456,15 +456,7 @@ function saveCard(quiet){
 $("save").addEventListener("click",e=>{e.stopPropagation();saveCard()});
 $("postX").addEventListener("click",e=>{
   e.stopPropagation();
-  const text=caption();
-  try{navigator.clipboard.writeText(text).catch(()=>{})}catch(err){}
-  if(canShareFile()){
-    toast("คัดลอกข้อความ+แท็กแล้ว เลือก X แล้ววางข้อความได้เลย 📋");
-    navigator.share({files:[cardFile],text}).catch(err=>{if(err.name!=="AbortError")location.href=xURL()});
-    return;
-  }
   const a=document.createElement("a");a.href=xURL();a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();
-  saveCard(true);toast("บันทึกรูปการ์ดให้แล้ว กดแนบรูปในโพสต์ด้วยน้า 🎁");
 });
 
 const slides=[...document.querySelectorAll(".slide")],bars=$("bars");
