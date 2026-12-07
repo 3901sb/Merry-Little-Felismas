@@ -360,7 +360,7 @@ $("send").addEventListener("click",async e=>{
   const b=$("send");sending=true;b.disabled=true;b.textContent="กำลังส่ง…";
   try{
     await fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},
-      body:JSON.stringify({msg:msg.slice(0,1200),sign:st.sign||"ไม่ประสงค์ออกนาม",team:st.team==="blonde"?"ผมทอง + น้องโมจิ":"ผมดำ + แมวม่วง",name:st.name})});
+      body:JSON.stringify({msg:msg.slice(0,1200),sign:st.sign||"ไม่ประสงค์ออกนาม",team:st.team==="blonde"?"black shadow":"darknessbin",name:st.name})});
     st.sent=msg;save();toast("ส่งจดหมายแล้ว 💌");note("จดหมายถึงคนจัดเฟ่เรียบร้อย ขอบคุณน้า");
   }catch(err){
     copy(letterText(),"ส่งไม่สำเร็จ คัดลอกข้อความให้แล้ว");note("ส่งไม่สำเร็จ (เน็ตหลุด?) ลองกดส่งอีกครั้ง หรือส่ง DM ถึงคนจัดแทนได้นะ");
@@ -434,7 +434,6 @@ function drawCard(){
   try{$("cardImg").src=cv.toDataURL("image/jpeg",.9);cardBlob.c=null;const c=new Promise(r=>cv.toBlob(r,"image/png"));c.then(b=>{if(b)cardBlob.c=Promise.resolve(b)})}catch(e){}
 }
 const caption=()=>`Merry Little Felismas with EUNSEOK & WONBIN 🎄${st.name?" — Wrapped ของ "+st.name:""}\n${TAGS}`;
-$("copyTags").addEventListener("click",e=>{e.stopPropagation();copy(caption(),"คัดลอกแคปชันแล้ว ❅")});
 let dl=null;
 const FILE="felismas-wrapped.png",touch=matchMedia("(pointer:coarse)").matches;
 const cardBlob=()=>cardBlob.c||new Promise((ok,no)=>{try{cv.toBlob(b=>b?ok(b):no(),"image/png")}catch(e){no(e)}});
