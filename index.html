@@ -155,7 +155,7 @@ h1 .w{display:inline-block;animation:wave 2.4s ease-in-out infinite;animation-de
   <div class="k end">
     <div class="tag">
       <label for="nm">✦ ใส่ชื่อเล่นของเธอ ✦</label>
-      <input id="nm" type="text" maxlength="18" placeholder="เช่น น้องเกด" autocomplete="nickname">
+      <input id="nm" type="text" maxlength="18" placeholder="" autocomplete="nickname">
     </div>
     <div class="row" style="justify-content:center;margin-top:16px"><button class="btn" id="go">แกะของขวัญกันเลย</button></div>
   </div>
@@ -431,31 +431,40 @@ function drawCard(){
   cx.fillStyle="#3b1d0c";cx.font="700 30px Mali";cx.fillText(`ปั๊มแสตมป์ ${got.length}/${STAMPS.length}`,W/2,sy+r*3+16+34);
   cx.fillStyle="#4a2410";fit("Sanset Cafe · 19–20.12.2026",360,28,"400 $px Mali");cx.fillText("Sanset Cafe · 19–20.12.2026",W/2,1780);
   cx.fillStyle="#e04432";fit("#3901UnderTheMistletoe",360,30,"700 $px Mali");cx.fillText("#3901UnderTheMistletoe",W/2,1816);
-  try{$("cardImg").src=cv.toDataURL("image/jpeg",.9);cardBlob.c=null;const c=new Promise(r=>cv.toBlob(r,"image/png"));c.then(b=>{if(b)cardBlob.c=Promise.resolve(b)})}catch(e){}
+  try{$("cardImg").src=cv.toDataURL("image/jpeg",.9);cardBlob.c=null;cardFile=null;cv.toBlob(b=>{if(b){cardBlob.c=Promise.resolve(b);cardFile=new File([b],FILE,{type:"image/png"})}},"image/png")}catch(e){}
 }
 const caption=()=>`Merry Little Felismas with EUNSEOK & WONBIN 🎄${st.name?" — Wrapped ของ "+st.name:""}\n${TAGS}`;
-let dl=null;
+let dl=null,cardFile=null;
 const FILE="felismas-wrapped.png",touch=matchMedia("(pointer:coarse)").matches;
 const cardBlob=()=>cardBlob.c||new Promise((ok,no)=>{try{cv.toBlob(b=>b?ok(b):no(),"image/png")}catch(e){no(e)}});
-async function saveCard(quiet){
-  let b;try{b=await cardBlob()}catch(e){return toast("บันทึกไม่ได้ ลองกดค้างที่การ์ดแทนนะ")}
-  if(dl){try{await dl.save({filename:FILE,data:b});if(!quiet)toast("บันทึกการ์ดแล้ว 🎁");return}catch(err){if(err&&err.code==="declined")return}}
-  const f=new File([b],FILE,{type:"image/png"});
-  if(touch&&navigator.canShare&&navigator.canShare({files:[f]})){
-    try{await navigator.share({files:[f]});return}catch(err){if(err&&err.name==="AbortError")return}
-  }
+const canShareFile=()=>touch&&cardFile&&navigator.canShare&&navigator.canShare({files:[cardFile]});
+const xURL=()=>"https://x.com/intent/tweet?text="+encodeURIComponent(caption());
+function download(b){
   const u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=FILE;document.body.appendChild(a);a.click();a.remove();
-  setTimeout(()=>URL.revokeObjectURL(u),4000);if(!quiet)toast("บันทึกการ์ดแล้ว 🎁");
+  setTimeout(()=>URL.revokeObjectURL(u),4000);
+}
+function saveCard(quiet){
+  if(canShareFile()){
+    navigator.share({files:[cardFile]}).catch(err=>{if(err.name!=="AbortError")cardBlob().then(download,()=>{})});
+    return;
+  }
+  cardBlob().then(async b=>{
+    if(dl){try{await dl.save({filename:FILE,data:b});if(!quiet)toast("บันทึกการ์ดแล้ว 🎁");return}catch(err){if(err&&err.code==="declined")return}}
+    download(b);if(!quiet)toast("บันทึกการ์ดแล้ว 🎁");
+  },()=>toast("บันทึกไม่ได้ ลองกดค้างที่การ์ดแทนนะ"));
 }
 $("save").addEventListener("click",e=>{e.stopPropagation();saveCard()});
-$("postX").addEventListener("click",async e=>{
+$("postX").addEventListener("click",e=>{
   e.stopPropagation();
-  if(touch&&navigator.canShare){
-    try{const f=new File([await cardBlob()],FILE,{type:"image/png"});
-      if(navigator.canShare({files:[f],text:caption()})){try{await navigator.share({files:[f],text:caption()})}catch(err){}return}}catch(err){}
+  const text=caption();
+  try{navigator.clipboard.writeText(text).catch(()=>{})}catch(err){}
+  if(canShareFile()){
+    toast("คัดลอกข้อความ+แท็กแล้ว เลือก X แล้ววางข้อความได้เลย 📋");
+    navigator.share({files:[cardFile],text}).catch(err=>{if(err.name!=="AbortError")location.href=xURL()});
+    return;
   }
-  window.open("https://x.com/intent/post?text="+encodeURIComponent(caption()),"_blank","noopener");
-  saveCard(true);toast("บันทึกรูปให้แล้ว แนบรูปในโพสต์ด้วยน้า 🎁");
+  const a=document.createElement("a");a.href=xURL();a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();
+  saveCard(true);toast("บันทึกรูปการ์ดให้แล้ว กดแนบรูปในโพสต์ด้วยน้า 🎁");
 });
 
 const slides=[...document.querySelectorAll(".slide")],bars=$("bars");
