@@ -7,11 +7,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: playful, giggly, storybook-cozy — a friend recapping the best December weekend
-   IDEA: a hand-inked Christmas card come alive: outlined hats, canes, holly and sparkles that swing and twinkle
-   PICTURE: cut-paper sky-teal sheets with brown-inked stickers in the corners; photos and fan art in between
-   COLOUR and TYPE: sky teal, pale aqua paper, tomato red, cream, pine green, butter gold, cocoa-brown ink; Lobster + Mali
-   LAYOUT: one 9:16 story frame, tap right/left, progress ticks on top, decorations animate in on every card */
 :root{color-scheme:light;--sky:#7fb2c1;--aqua:#a3d4d8;--aqua2:#c9eaeb;--cream:#f6efe3;--paper:#fffaf2;--wine:#7a2e1a;--holly:#4f8f6d;--deep:#2c6473;--berry:#e04432;--gold:#ffd15c;--ink:#3b1d0c;--brown:#4a2410;--line:#4a241033}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -120,7 +115,6 @@ h1 .w{display:inline-block;animation:wave 2.4s ease-in-out infinite;animation-de
 .mosaic{flex:1;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
 .mosaic img{width:100%;height:100%;object-fit:cover;border:5px solid var(--paper);outline:2.5px solid var(--brown);border-radius:6px;box-shadow:0 8px 18px #0006;transform:rotate(var(--r))}
 .slide.on .mosaic img{animation:dropin .6s var(--d) both cubic-bezier(.3,1.5,.5,1)}
-/* decorations */
 .deco{position:absolute;z-index:7;pointer-events:none;width:var(--s);height:var(--s);left:var(--x);top:var(--y);opacity:0}
 .deco svg{width:100%;height:100%;display:block;overflow:visible}
 .slide.on .deco{animation:popin .7s cubic-bezier(.3,1.6,.5,1) both;animation-delay:var(--dl,0s)}
@@ -186,7 +180,7 @@ h1 .w{display:inline-block;animation:wave 2.4s ease-in-out infinite;animation-de
   <div class="k end light">
     <p class="small">บทที่ 1</p>
     <h2>ทุกเรื่องราวเริ่มจาก ใต้ต้นคริสต์มาสต้นหนึ่ง</h2>
-    <p>แล้วธันวาคมก็พาเรามาเจอกันที่วัดมังกร</p>
+    <p>ปี 2023 แล้วธันวาคมก็พาเรามาเจอกันที่ปี 2025</p>
   </div>
 </section>
 
@@ -196,8 +190,8 @@ h1 .w{display:inline-block;animation:wave 2.4s ease-in-out infinite;animation-de
     <h2 style="color:var(--wine)">คืนนี้ใครจะเป็น นางฟ้าของเธอ?</h2>
   </div>
   <div class="k picks" id="team">
-    <button class="pick" data-v="blonde" aria-pressed="false"><img src="img/chibi-blonde.webp" alt="">ผมทอง + น้องโมจิ</button>
-    <button class="pick" data-v="black" aria-pressed="false"><img src="img/chibi-black.webp" alt="">ผมดำ + แมวม่วง</button>
+    <button class="pick" data-v="blonde" aria-pressed="false"><img src="img/chibi-blonde.webp" alt="">black shadow</button>
+    <button class="pick" data-v="black" aria-pressed="false"><img src="img/chibi-black.webp" alt="">darknessbin</button>
   </div>
   <div class="k nav"><button class="btn sm next">ต่อไป →</button></div>
 </section>
@@ -205,7 +199,7 @@ h1 .w{display:inline-block;animation:wave 2.4s ease-in-out infinite;animation-de
 <section class="slide green">
   <div class="k">
     <p class="small">บทที่ 3 · เมนูของเธอ</p>
-    <h2>วันนั้นสั่งอะไรไป?</h2>
+    <h2>วันนี้สั่งอะไรไป?</h2>
   </div>
   <div class="k picks" id="sets" style="margin-top:10px">
     <button class="pick" data-v="L" aria-pressed="false"><b>Large Set</b>เครื่องดื่ม + โรลเค้ก<br><span class="nw">265 บาท</span></button>
@@ -250,8 +244,8 @@ h1 .w{display:inline-block;animation:wave 2.4s ease-in-out infinite;animation-de
 <section class="slide berry">
   <div class="k">
     <p class="small">บทที่ 7 · จดหมายถึงเฟ่</p>
-    <h2 style="color:#fff8ec">อยากบอกอะไร คนจัดเฟ่ไหม?</h2>
-    <p class="small">ส่งถึงคนจัดเท่านั้น ไม่ขึ้นบนการ์ด</p>
+    <h2 style="color:#fff8ec">อยากบอกอะไร?</h2>
+    <p class="small">ความลับระหว่างเรา</p>
   </div>
   <div class="k letter">
     <label class="small" for="msg">ถึง เฟ่ Merry Little Felismas</label>
@@ -272,8 +266,8 @@ h1 .w{display:inline-block;animation:wave 2.4s ease-in-out infinite;animation-de
   <div class="shade"></div>
   <div class="k end light">
     <p class="small">บทสุดท้าย</p>
-    <h2>Under the mistletoe ที่ 3901</h2>
-    <p>ขอบคุณที่มาเป็นส่วนหนึ่งของคืนอุ่น ๆ นี้</p>
+    <h2>3901 Under the mistletoe</h2>
+    <p>ขอบคุณที่มาเป็นส่วนหนึ่งของวันที่พิเศษนี้</p>
   </div>
 </section>
 
@@ -285,7 +279,6 @@ h1 .w{display:inline-block;animation:wave 2.4s ease-in-out infinite;animation-de
     <button class="btn sm xbtn" id="postX"><b aria-hidden="true">𝕏</b> โพสต์ลง X</button>
   </div>
   <div class="k row" style="justify-content:center;margin-top:8px">
-    <button class="btn ghost sm" id="copyTags">คัดลอกแคปชัน</button>
     <button class="btn ghost sm" id="again">ดูใหม่</button>
   </div>
   <p class="k small end" style="text-align:center">หรือกดค้างที่การ์ดเพื่อเซฟรูป ❅</p>
@@ -298,14 +291,11 @@ h1 .w{display:inline-block;animation:wave 2.4s ease-in-out infinite;animation-de
 
 <script>
 {
-// ---------- ตั้งค่า ----------
 const DRINKS=[["Binnie's Strawberry Snow","#f4a6bd"],["Midnight Stone Cocoa","#6b4a3e"],["Jingle Meow Berry","#d9374a"],["Ginger Cat Apple Pop","#8bb34a"]];
 const STAMPS=["Paper bag","Slogan","Paper cup","Postcard","Mirror","Mini uchiwa","Acrylic keychain","Polaroid"];
 const SET_STAMPS={L:[0,1,2,3,4,5,6],S:[0,1,2,3]},LUCK={L:2,S:1};
-const TAGS="#은석 #EUNSEOK #WONBIN #원빈 #3901UnderTheMistletoe";
-// Google Apps Script: วางลิงก์ Web app (…/exec) ที่ได้จากการ Deploy เว้นว่าง = คัดลอกข้อความแทน
+const TAGS="#3901UnderTheMistletoe";
 const SHEET_URL="https://script.google.com/macros/s/AKfycbwSMQe4phwKkLJOhy0Cky0_LScrPfrcMq6-t1qqQsML9uSleVMxQhUkxrGg61i8lV_TJg/exec";
-// -----------------------------
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("show"),2200)};
@@ -314,7 +304,6 @@ try{Object.assign(st,JSON.parse(localStorage.getItem("felis-wrap")||"{}"))}catch
 const save=()=>{try{localStorage.setItem("felis-wrap",JSON.stringify(st))}catch(e){}};
 let photos=[];
 
-// pickers
 function bindPick(box,key,after){
   const sync=()=>box.querySelectorAll("[data-v]").forEach(p=>p.setAttribute("aria-pressed",p.dataset.v===st[key]));
   box.addEventListener("click",e=>{const p=e.target.closest("[data-v]");if(!p)return;st[key]=p.dataset.v;after&&after();sync();save()});
@@ -336,7 +325,6 @@ $("nm").addEventListener("input",e=>{st.name=e.target.value.trim();save()});
 $("msg").addEventListener("input",e=>{st.msg=e.target.value;save()});
 $("sign").addEventListener("input",e=>{st.sign=e.target.value.trim();save()});
 
-// photos
 function addFiles(files){
   for(const f of [...files].filter(f=>f.type.startsWith("image/"))){
     if(photos.length>=4){toast("ใส่ได้สูงสุด 4 รูปนะ");break}
@@ -358,7 +346,6 @@ $("pols").addEventListener("click",e=>{
   renderPols();
 });
 
-// letter
 const letterText=()=>`ถึง เฟ่ Merry Little Felismas\n\n${st.msg.trim()}\n\n— ${st.sign||"ไม่ประสงค์ออกนาม"}`;
 async function copy(text,ok){try{await navigator.clipboard.writeText(text);toast(ok)}catch(e){toast("คัดลอกไม่ได้ ลองกดค้างเพื่อคัดลอกเองนะ")}}
 let sending=false;
@@ -372,7 +359,6 @@ $("send").addEventListener("click",async e=>{
   if(st.sent===msg)return toast("ส่งจดหมายนี้ไปแล้วน้า 💌");
   const b=$("send");sending=true;b.disabled=true;b.textContent="กำลังส่ง…";
   try{
-    // text/plain + no-cors: ไม่ติด CORS preflight ของ Apps Script
     await fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},
       body:JSON.stringify({msg:msg.slice(0,1200),sign:st.sign||"ไม่ประสงค์ออกนาม",team:st.team==="blonde"?"ผมทอง + น้องโมจิ":"ผมดำ + แมวม่วง",name:st.name})});
     st.sent=msg;save();toast("ส่งจดหมายแล้ว 💌");note("จดหมายถึงคนจัดเฟ่เรียบร้อย ขอบคุณน้า");
@@ -382,7 +368,6 @@ $("send").addEventListener("click",async e=>{
 });
 $("copyMsg").addEventListener("click",()=>{if(!st.msg.trim())return toast("ยังไม่ได้เขียนอะไรเลย");copy(letterText(),"คัดลอกจดหมายแล้ว")});
 
-// card canvas 1080x1920
 const cv=document.createElement("canvas");cv.width=1080;cv.height=1920;const cx=cv.getContext("2d");
 const asset={};["felismas","cat-orange","cat-grey"].forEach(k=>{const i=new Image();i.src=`img/${k}.webp`;asset[k]=i});
 function fit(t,max,size,font){let s=size;do{cx.font=font.replace("$",s);s-=2}while(cx.measureText(t).width>max&&s>18)}
@@ -395,7 +380,6 @@ function polaroid(p,x,y,size,rot){
   if(p.cap){cx.fillStyle="#4a2410";cx.textAlign="center";fit(p.cap,size,Math.round(size*.09),"600 $px Mali");cx.fillText(p.cap,0,-h/2+pad+size+size*.13)}
   cx.restore();
 }
-// ---- hand-inked stickers: one SVG source for the page and the card ----
 const INK="#4a2410",RED="#e04432",CRM="#f6efe3",GRN="#4f8f6d",GLD="#ffd15c";
 const SV={
  sparkle:[100,100,`<path d="M50 4C54 34 66 46 96 50C66 54 54 66 50 96C46 66 34 54 4 50C34 46 46 34 50 4Z" fill="${GLD}"/><path d="M4 50C34 54 46 66 50 96C54 66 66 54 96 50Z" fill="#d9a632" opacity=".55"/><path d="M50 4C54 34 66 46 96 50C66 54 54 66 50 96C46 66 34 54 4 50C34 46 46 34 50 4Z" fill="none" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>`],
@@ -415,27 +399,22 @@ function drawCard(){
   cx.fillStyle="#7fb2c1";cx.fillRect(0,0,W,H);
   for(let i=0;i<120;i++){cx.fillStyle=i%2?"#ffffff55":"#4a24101a";cx.beginPath();cx.arc((i*263)%W,(i*577)%H,1.5+(i%3),0,7);cx.fill()}
   stick("flake",860,60,260);stick("flake",-80,1180,300);stick("flake",900,1100,180);stick("flake",200,-60,160);stick("flake",-40,520,140);
-  // paper
   cx.save();cx.shadowColor="#1d4b5855";cx.shadowBlur=30;cx.shadowOffsetY=12;cx.fillStyle="#9fd2d6";cx.fillRect(120,150,840,1700);cx.restore();
   for(let i=0;i<60;i++){cx.fillStyle="#ffffff70";cx.beginPath();cx.arc(130+(i*331)%820,160+(i*733)%1660,1.6,0,7);cx.fill()}
   [[240,600,0],[820,1160,0],[470,1700,0],[880,640,0],[180,1180,0]].forEach(([x,y])=>stick("twinkle",x,y,60));
-  // stickers
   stick("holly",40,70,300,-8);stick("hat",730,20,340,8);
   stick("sparkle",400,95,80);stick("sparkle",520,60,110);stick("sparkle",60,560,80);stick("sparkle",950,980,70);
   stick("cane",905,600,120,8);stick("cane",30,1080,110,-14);
   stick("stocking",8,1520,230,-10);stick("poin",790,1540,280,0);stick("sparkle",720,1620,70);stick("sparkle",250,1430,60);
-  // title
   cx.textAlign="center";
   fit("Merry Little",640,96,"400 $px Lobster");cx.fillStyle="#4a2410";cx.fillText("Merry Little",W/2+4,334);cx.fillStyle="#e04432";cx.fillText("Merry Little",W/2,330);
   fit("Felismas",700,150,"400 $px Lobster");cx.fillStyle="#4a2410";cx.fillText("Felismas",W/2,470);
   cx.fillStyle="#2c6473";const who=st.name?`Wrapped ของ ${st.name}`:"Wrapped 2026";fit(who,600,40,"700 $px Mali");cx.fillText(who,W/2,528);
-  // photos
   const ps=photos.filter(p=>p.img.complete&&p.img.naturalWidth),C=895;
   if(!ps.length){const a=asset.felismas;if(a.naturalWidth)cx.drawImage(a,W/2-290,580,580,580*a.naturalHeight/a.naturalWidth)}
   else if(ps.length===1)polaroid(ps[0],W/2,C,460,-2);
   else if(ps.length===2){polaroid(ps[0],W/2-180,C-40,330,-5);polaroid(ps[1],W/2+180,C+40,330,4)}
   else{const pos=ps.length===3?[[-170,-170,-4],[170,-158,3],[0,175,-1.5]]:[[-170,-170,-4],[170,-158,3],[-165,175,2],[175,182,-3]];ps.forEach((p,i)=>polaroid(p,W/2+pos[i][0],C+pos[i][1],245,pos[i][2]))}
-  // stats
   const y0=1250;
   [["cat-orange",170,"blonde"],["cat-grey",710,"black"]].forEach(([k,x])=>{const c=asset[k];if(!c.naturalWidth)return;const w=200,h=w*c.naturalHeight/c.naturalWidth;cx.save();cx.shadowColor="#1d4b5855";cx.shadowBlur=12;cx.shadowOffsetY=6;cx.drawImage(c,x,y0+10,w,h);cx.restore()});
   cx.fillStyle="#4a2410";cx.font="400 104px Lobster";cx.fillText(String(st.cups),W/2+4,y0+76);cx.fillStyle="#e04432";cx.fillText(String(st.cups),W/2,y0+72);
@@ -443,7 +422,6 @@ function drawCard(){
   const setTxt=st.set?`${st.set==="L"?"Large":"Small"} Set · Lucky Draw ${LUCK[st.set]}`:"";
   if(setTxt){cx.fillStyle="#2c6473";fit(setTxt,400,28,"700 $px Mali");cx.fillText(setTxt,W/2,y0+166)}
   if(st.drink){cx.fillStyle="#3b1d0c";fit(st.drink,400,28,"400 $px Mali");cx.fillText(st.drink,W/2,y0+206)}
-  // stamps
   const got=st.stamps,r=48,gap=26,per=4,tw=per*r*2+(per-1)*gap,sx=(W-tw)/2+r,sy=y0+285;
   STAMPS.forEach((s,i)=>{const x=sx+(i%per)*(r*2+gap),y=sy+Math.floor(i/per)*(r*2+16),on=got.includes(i);
     cx.save();cx.translate(x,y);if(on)cx.rotate(-.14);cx.beginPath();cx.arc(0,0,r,0,7);
@@ -460,7 +438,6 @@ $("copyTags").addEventListener("click",e=>{e.stopPropagation();copy(caption(),"�
 let dl=null;
 const FILE="felismas-wrapped.png",touch=matchMedia("(pointer:coarse)").matches;
 const cardBlob=()=>cardBlob.c||new Promise((ok,no)=>{try{cv.toBlob(b=>b?ok(b):no(),"image/png")}catch(e){no(e)}});
-// มือถือ: เปิดหน้าแชร์ (มีปุ่มบันทึกรูป) · คอม: ดาวน์โหลดไฟล์
 async function saveCard(quiet){
   let b;try{b=await cardBlob()}catch(e){return toast("บันทึกไม่ได้ ลองกดค้างที่การ์ดแทนนะ")}
   if(dl){try{await dl.save({filename:FILE,data:b});if(!quiet)toast("บันทึกการ์ดแล้ว 🎁");return}catch(err){if(err&&err.code==="declined")return}}
@@ -472,7 +449,6 @@ async function saveCard(quiet){
   setTimeout(()=>URL.revokeObjectURL(u),4000);if(!quiet)toast("บันทึกการ์ดแล้ว 🎁");
 }
 $("save").addEventListener("click",e=>{e.stopPropagation();saveCard()});
-// X: มือถือแชร์รูป+แคปชันไปแอป X ได้เลย · คอม: เปิดหน้าโพสต์พร้อมแคปชัน แล้วบันทึกรูปไว้ให้แนบ
 $("postX").addEventListener("click",async e=>{
   e.stopPropagation();
   if(touch&&navigator.canShare){
@@ -483,13 +459,11 @@ $("postX").addEventListener("click",async e=>{
   saveCard(true);toast("บันทึกรูปให้แล้ว แนบรูปในโพสต์ด้วยน้า 🎁");
 });
 
-// stories
 const slides=[...document.querySelectorAll(".slide")],bars=$("bars");
 bars.innerHTML=slides.map(()=>"<i><b></b></i>").join("");
 const fills=[...bars.querySelectorAll("b")],reduce=matchMedia("(prefers-reduced-motion: reduce)").matches,DUR=6500;
 let cur=0,t0=performance.now(),held=false,elapsed=0;
 
-// ---- page decorations & motion ----
 const DECO=[
  [["holly","-14px","26px",112,"a-sway",.1],["hat","calc(100% - 128px)","18px",132,"a-swing",.25],["sparkle","30%","40px",34,"a-twinkle",.4],["sparkle","62%","64px",24,"a-twinkle",.55],["cane","-6px","48%",54,"a-wiggle",.5],["sparkle","calc(100% - 46px)","52%",30,"a-twinkle",.7]],
  [["poin","calc(100% - 92px)","34px",86,"a-spin",.3],["sparkle","calc(100% - 40px)","150px",30,"a-twinkle",.4],["holly","-22px","40%",88,"a-sway",.5],["sparkle","82%","58%",26,"a-twinkle",.7]],
@@ -544,7 +518,6 @@ const fr=$("frame");
 fr.addEventListener("pointerdown",()=>held=true);
 addEventListener("pointerup",()=>held=false);addEventListener("pointercancel",()=>held=false);
 
-// snow
 const sc=$("snow"),sx2=sc.getContext("2d");let W=0,H=0;const flakes=[];
 const size=()=>{const r=fr.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;H=r.height;sc.width=W*d;sc.height=H*d;sx2.setTransform(d,0,0,d,0,0)};
 const ro=new ResizeObserver(size);ro.observe(fr);size();
