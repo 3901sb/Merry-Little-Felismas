@@ -121,6 +121,7 @@ let busy=false;
 function card(o){
   const a=el("article","order"),now=STEPS.indexOf(o.status),top=el("div","top"),duo=el("div","duo");
   top.append(el("h2","",o.order),el("p","meta",[`${o.qty} ใบ`,o.date&&`สั่งเมื่อ ${o.date}`].filter(Boolean).join(" · ")));
+  if(o.base)top.append(el("p","meta",`สั่งเพิ่ม ส่งรวมกับ ${o.base}`));
   [["bunny2",400,540],["moji2",400,552]].forEach(([n,w,h])=>{const i=el("img");i.src=`img/bag/${n}.webp`;i.width=w;i.height=h;i.alt="";duo.append(i)});
   if(now<0)top.append(el("p","flat",o.status));else{
     const l=el("ol","steps");

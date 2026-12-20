@@ -30,6 +30,14 @@ h1,h2{font-family:Lobster,Mali,cursive;font-weight:400;line-height:1.3;text-wrap
 .side{width:92px;padding:4px;border:3px solid #fff;border-radius:18px;background:#ffffff80;font:700 14px Mali,sans-serif;color:var(--ink);cursor:pointer}
 .side img{display:block;width:100%;height:auto}
 .side[aria-pressed=true]{background:var(--butter);border-color:var(--hot)}
+.stage>img.real{border:6px solid #fff;border-radius:24px;filter:none}
+.reals{margin-top:22px}
+.reals h2{font-size:28px;color:var(--mintd)}
+.reals div{display:flex;justify-content:center;gap:16px;margin-top:8px}
+.snap{flex:0 1 190px;padding:8px 8px 6px;border:0;border-radius:8px;background:#fff;box-shadow:0 5px 0 #f7aecb;font:700 15px Mali,sans-serif;color:var(--ink);cursor:pointer;rotate:-2.5deg}
+.snap+.snap{rotate:2.5deg}
+.snap img{display:block;width:100%;height:auto;margin-bottom:4px;border-radius:4px}
+.snap[aria-pressed=true]{background:var(--butter);outline:3px solid var(--hot)}
 .price{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:2px 16px;margin-top:16px}
 .price b{font:400 46px/1.2 Lobster,cursive;color:var(--hot)}
 .about{max-width:460px;margin:22px auto 0;padding:18px 20px;border:3px solid #fff;border-radius:22px;background:var(--paper);text-wrap:pretty}
@@ -106,6 +114,13 @@ textarea{min-height:104px;resize:vertical;line-height:1.6}
         <button class="side" type="button" data-side="front" aria-pressed="true"><img src="img/bag/front.webp" width="1080" height="1080" alt="">ด้านหน้า</button>
         <button class="side" type="button" data-side="back" aria-pressed="false"><img src="img/bag/back.webp" width="1080" height="1080" alt="">ด้านหลัง</button>
       </div>
+      <div class="reals">
+        <h2>รูปงานจริง</h2>
+        <div>
+          <button class="snap" type="button" data-side="real-front" aria-pressed="false"><img src="img/bag/real-front.webp" width="1080" height="1080" alt="" loading="lazy">ด้านหน้า</button>
+          <button class="snap" type="button" data-side="real-back" aria-pressed="false"><img src="img/bag/real-back.webp" width="1080" height="1080" alt="" loading="lazy">ด้านหลัง</button>
+        </div>
+      </div>
       <p class="price"><b><span data-price></span> บาท</b><span>ค่าส่งเหมา <span data-ship></span> บาท</span><span class="hint">พื้นที่ห่างไกล/พื้นที่ท่องเที่ยว +<span data-far></span> บาท</span></p>
       <div class="about">
         <p class="wait"><span>ปิดรับพรี 19.01.2027</span> <span>เวลา 19:30 น.</span></p>
@@ -135,6 +150,12 @@ textarea{min-height:104px;resize:vertical;line-height:1.6}
           </div>
 
           <div class="field">
+            <label class="far"><input type="checkbox" id="addon" aria-describedby="addonHint addonErr"><span>สั่งเพิ่มจากออเดอร์เดิม <b>ไม่เสียค่าส่งอีกรอบ</b></span></label>
+            <p class="hint" id="addonHint" aria-live="polite">ใช้ชื่อ X และเบอร์เดียวกับที่สั่งไว้</p>
+            <p class="err" id="addonErr"></p>
+          </div>
+
+          <div class="field" id="addressBox">
             <label for="address">ที่อยู่จัดส่ง</label>
             <textarea id="address" rows="3" maxlength="400" autocomplete="street-address" aria-describedby="addressHint addressErr"></textarea>
             <p class="hint" id="addressHint">ชื่อผู้รับ บ้านเลขที่ ถนน ตำบล อำเภอ จังหวัด และรหัสไปรษณีย์</p>
@@ -224,7 +245,8 @@ const SHEET_URL="https://script.google.com/macros/s/AKfycbwSMQe4phwKkLJOhy0Cky0_
 const $=id=>document.getElementById(id);
 const baht=n=>n.toLocaleString("th-TH")+" บาท";
 const newId=()=>"BAG-"+[...crypto.getRandomValues(new Uint8Array(6))].map(b=>"ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[b%32]).join("");
-const ship=()=>SHIP+($("remote").checked?FAR:0);
+const addon=()=>$("addon").checked;
+const ship=()=>addon()?0:SHIP+($("remote").checked?FAR:0);
 const total=()=>PRICE*qty+ship();
 const amount=()=>{const s=$("amount").value.replace(/[,\s฿]/g,"");return /^\d+(\.\d{1,2})?$/.test(s)?+s:NaN};
 const closeAt=Date.parse(CLOSE+":00+07:00"),GRACE=30*60e3;
@@ -234,11 +256,13 @@ document.querySelectorAll("[data-price]").forEach(e=>e.textContent=PRICE);
 document.querySelectorAll("[data-ship]").forEach(e=>e.textContent=SHIP);
 document.querySelectorAll("[data-far]").forEach(e=>e.textContent=FAR);
 
-const ALT={front:"กระเป๋าด้านหน้า ลายสองหนุ่มคาบคุกกี้",back:"กระเป๋าด้านหลัง ลายตารางสติกเกอร์คริสต์มาส"};
-$("sides").addEventListener("click",e=>{
+const ALT={front:"กระเป๋าด้านหน้า ลายสองหนุ่มคาบคุกกี้",back:"กระเป๋าด้านหลัง ลายตารางสติกเกอร์คริสต์มาส","real-front":"รูปถ่ายกระเป๋างานจริง ด้านหน้า","real-back":"รูปถ่ายกระเป๋างานจริง ด้านหลัง"};
+document.querySelector(".show").addEventListener("click",e=>{
   const b=e.target.closest("[data-side]");if(!b)return;
-  $("sides").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  document.querySelectorAll("[data-side]").forEach(x=>x.setAttribute("aria-pressed",x===b));
   const i=$("bag");i.src=`img/bag/${b.dataset.side}.webp`;i.alt=ALT[b.dataset.side];
+  const real=b.dataset.side.startsWith("real");i.classList.toggle("real",real);
+  if(real)i.scrollIntoView({block:"nearest",behavior:"smooth"});
   i.classList.remove("in");void i.offsetWidth;i.classList.add("in");
 });
 
@@ -258,13 +282,38 @@ function amountHint(){
 }
 function sync(){
   $("qty").textContent=qty;$("minus").disabled=qty<=1;$("plus").disabled=qty>=MAX_QTY;
-  $("sumLab").textContent=`กระเป๋า ${PRICE} × ${qty}`;$("sumBag").textContent=baht(PRICE*qty);$("shipLab").textContent=$("remote").checked?`ค่าส่งเหมา ${SHIP} + ${FAR}`:"ค่าส่งเหมา";$("sumShip").textContent=baht(ship());$("total").textContent=baht(total());
+  $("sumLab").textContent=`กระเป๋า ${PRICE} × ${qty}`;$("sumBag").textContent=baht(PRICE*qty);$("addressBox").hidden=addon();$("shipLab").textContent=addon()?"ส่งรวมกับออเดอร์เดิม":$("remote").checked?`ค่าส่งเหมา ${SHIP} + ${FAR}`:"ค่าส่งเหมา";$("sumShip").textContent=baht(ship());$("total").textContent=baht(total());
   amountHint();
 }
 $("minus").onclick=()=>{qty=Math.max(1,qty-1);sync()};
 $("plus").onclick=()=>{qty=Math.min(MAX_QTY,qty+1);sync()};
 
 $("remote").onchange=sync;
+
+const cleanName=()=>$("name").value.trim().replace(/^@\s*/,"");
+const cleanPhone=()=>$("phone").value.replace(/[\s().-]/g,"").replace(/^\+66/,"0");
+const post=o=>fetch(SHEET_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(o)}).then(r=>r.json());
+const HINT=$("addonHint").textContent,NOBASE="ไม่พบออเดอร์เดิมที่ใช้ชื่อ X และเบอร์นี้ เช็กอีกทีน้า ถ้ายังไม่เคยสั่งให้เอาติ๊กออกค่ะ",WAIT="ค้นหาไม่เจอหลายครั้งแล้ว พักสัก 10 นาทีแล้วลองใหม่นะคะ";
+let looking=0,lookedFor="";
+async function findBase(){
+  const q=cleanName(),phone=cleanPhone(),key=q.toLowerCase()+"|"+phone;
+  if(addon()&&key===lookedFor)return;
+  const n=++looking;lookedFor="";setErr("addon","");$("addonHint").textContent=HINT;
+  if(!addon()||!/^\w{1,15}$/.test(q)||!/^0\d{8,9}$/.test(phone))return;
+  lookedFor=key;$("addonHint").textContent="กำลังหาออเดอร์เดิม…";
+  let hint=HINT,err="";
+  try{
+    const j=await post({action:"status",q,phone});
+    if(j.reason==="wait")err=WAIT;
+    else if(j.ok&&Array.isArray(j.orders)){
+      const b=j.orders.filter(o=>!o.base&&o.status!=="จัดส่งแล้ว"&&o.order!==id).pop();
+      if(b)hint=`เจอออเดอร์เดิมแล้ว จะส่งรวมกับ ${b.order} ค่ะ`;else err=NOBASE;
+    }
+  }catch(e){if(n===looking)lookedFor=""}
+  if(n===looking){$("addonHint").textContent=hint;setErr("addon",err)}
+}
+$("addon").onchange=()=>{sync();findBase()};
+["name","phone"].forEach(k=>$(k).addEventListener("change",findBase));
 
 const localNow=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,16)};
 $("time").max=localNow();
@@ -300,26 +349,26 @@ drop.addEventListener("drop",e=>takeSlip(e.dataTransfer.files[0]));
 $("form").addEventListener("submit",async e=>{
   e.preventDefault();if(sending)return;
   gate();if($("form").hidden)return;
-  const handle=$("name").value.trim().replace(/^@\s*/,""),name="@"+handle,a=amount(),time=$("time").value,phone=$("phone").value.replace(/[\s().-]/g,"").replace(/^\+66/,"0"),address=$("address").value.trim();
+  const handle=cleanName(),name="@"+handle,a=amount(),time=$("time").value,phone=cleanPhone(),address=addon()?"":$("address").value.trim();
   setErr("name",!handle?"ใส่ชื่อ account X ก่อนน้า":/^\w{1,15}$/.test(handle)?"":"ใส่เป็น @username เช่น @3901Mistletoe น้า");
   setErr("phone",!phone?"ใส่เบอร์โทรก่อนน้า":/^0\d{8,9}$/.test(phone)?"":"เบอร์ต้องขึ้นต้นด้วย 0 และมี 9–10 หลัก");
-  setErr("address",!address?"ใส่ที่อยู่จัดส่งก่อนน้า":/(^|\D)\d{5}(?!\d)/.test(address)?"":"อย่าลืมรหัสไปรษณีย์ 5 หลักน้า");
+  setErr("address",addon()?"":!address?"ใส่ที่อยู่จัดส่งก่อนน้า":/(^|\D)\d{5}(?!\d)/.test(address)?"":"อย่าลืมรหัสไปรษณีย์ 5 หลักน้า");
   setErr("amount",a>0?"":"ใส่ยอดที่โอนเป็นตัวเลข เช่น "+total());
   setErr("time",!time?"เลือกวันและเวลาตามสลิป":time>localNow()?"เวลาโอนยังมาไม่ถึง เช็กอีกทีน้า":time.slice(0,16)>CLOSE?"โอนหลังเวลาปิดรับพรี 19:30 น. แล้วค่ะ":"");
   setErr("slip",slip?"":"แนบรูปสลิปก่อนน้า");
   $("formErr").textContent="";
-  const bad=["name","phone","address","amount","time","slip"].find(k=>$(k+"Err").textContent);
+  const bad=["name","phone","addon","address","amount","time","slip"].find(k=>$(k+"Err").textContent);
   if(bad)return $(bad).focus();
 
-  const order={action:"preorder",id,name,phone,address,qty,remote:$("remote").checked,amount:a,time:time.slice(0,16).replace("T"," "),slip:slip.split(",")[1]};
+  const order={action:"preorder",id,name,phone,address,qty,addon:addon(),remote:!addon()&&$("remote").checked,amount:a,time:time.slice(0,16).replace("T"," "),slip:slip.split(",")[1]};
   sending=true;$("go").disabled=true;$("go").textContent="กำลังส่ง รอแป๊บน้า…";
   try{
-    const r=await fetch(SHEET_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(order)});
-    const j=await r.json();
+    const j=await post(order);
     if(j.reason==="closed")return closeForm();
+    if(order.addon&&(j.reason==="nobase"||j.reason==="wait")){setErr("addon",j.reason==="wait"?WAIT:NOBASE);$("addonHint").textContent=HINT;lookedFor="";return $("addon").focus()}
     if(!j.ok||j.order!==order.id)throw new Error(j.reason||"unconfirmed");
     $("doneId").textContent=order.id;$("doneTrack").href="status.html#"+order.id;
-    $("doneTxt").textContent=`${name} · ${order.qty} ใบ · โอน ${baht(a)}`;
+    $("doneTxt").textContent=`${name} · ${order.qty} ใบ · โอน ${baht(a)}${order.addon?" · ส่งรวมกับออเดอร์เดิม":""}`;
     $("form").hidden=true;document.querySelector(".peek").hidden=true;$("done").hidden=false;
     $("done").focus({preventScroll:true});$("done").scrollIntoView({block:"center"});
   }catch(err){
@@ -337,7 +386,7 @@ function gate(){
 setInterval(gate,5000);
 $("more").onclick=()=>{
   if(Date.now()>=closeAt)return closeForm();
-  id=newId();qty=1;reading++;$("amount").value=$("time").value="";showSlip("");$("time").max=localNow();sync();
+  id=newId();qty=1;reading++;$("amount").value=$("time").value="";showSlip("");$("time").max=localNow();$("addon").checked=true;lookedFor="";sync();findBase();
   $("done").hidden=true;$("form").hidden=false;document.querySelector(".peek").hidden=false;$("name").focus();
 };
 sync();gate();
