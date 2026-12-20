@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pre-order Shopping Bag · Merry Little Felismas</title>
-<meta name="description" content="Pre-order Merry Little Felismas Shopping Bag ใบละ 93 บาท ค่าส่ง 40 บาท">
+<meta name="description" content="Pre-order Merry Little Felismas Shopping Bag ใบละ 93 บาท ค่าส่งเหมา 40 บาท">
 <meta name="theme-color" content="#ffd0e3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
@@ -104,9 +104,9 @@ textarea{min-height:104px;resize:vertical;line-height:1.6}
         <button class="side" type="button" data-side="front" aria-pressed="true"><img src="img/bag/front.webp" width="1080" height="1080" alt="">ด้านหน้า</button>
         <button class="side" type="button" data-side="back" aria-pressed="false"><img src="img/bag/back.webp" width="1080" height="1080" alt="">ด้านหลัง</button>
       </div>
-      <p class="price"><b><span data-price></span> บาท</b><span>ค่าส่ง <span data-ship></span> บาทต่อออเดอร์</span><span class="hint">พื้นที่ห่างไกล/พื้นที่ท่องเที่ยว +<span data-far></span> บาท</span></p>
+      <p class="price"><b><span data-price></span> บาท</b><span>ค่าส่งเหมา <span data-ship></span> บาท</span><span class="hint">พื้นที่ห่างไกล/พื้นที่ท่องเที่ยว +<span data-far></span> บาท</span></p>
       <div class="about">
-        <p class="wait">ปิดพรีออเดอร์ <span>19 ม.ค. 2027</span></p>
+        <p class="wait"><span>ปิดรับพรี 19.01.2027</span> <span>เวลา 19:30 น.</span></p>
         <p><span>สั่งผลิตใหม่พร้อมกันทั้งหมดหลังปิดพรี</span> <span>รอสินค้าประมาณ <b>20–35 วัน</b></span> <span>นับจากวันปิดพรีค่ะ</span></p>
         <p class="give"><span>รายได้หลังหักค่าใช้จ่าย</span> <span>นำไปสมทบทุน</span><br><b>โปรเจกต์วันเกิดอึนซอกและวอนบิน</b></p>
         <p>ขอบคุณทุกการสนับสนุนนะคะ</p>
@@ -186,6 +186,13 @@ textarea{min-height:104px;resize:vertical;line-height:1.6}
           <p class="err" id="formErr" role="alert"></p>
         </form>
 
+        <div class="card done" id="closed" hidden>
+          <img src="img/bag/gifts.webp" width="640" height="571" alt="">
+          <h2>ปิดรับพรีแล้วค่ะ</h2>
+          <p>ขอบคุณทุกออเดอร์และทุกการสนับสนุนนะคะ</p>
+          <p class="hint">ถ้าโอนแล้วแต่ยังไม่ได้เลขออเดอร์ ทักหาผู้จัดพร้อมสลิปได้เลยค่ะ</p>
+        </div>
+
         <div class="card done" id="done" tabindex="-1" hidden>
           <img src="img/bag/gifts.webp" width="640" height="571" alt="">
           <h2>รับออเดอร์แล้ว ขอบคุณน้า</h2>
@@ -204,11 +211,10 @@ textarea{min-height:104px;resize:vertical;line-height:1.6}
 
 <script>
 {
-/* ===== แก้ตรงนี้ ===== */
-const PRICE=93, SHIP=40, FAR=20, MAX_QTY=50;                 // ถ้าแก้ราคา ต้องแก้ใน Preorder.gs ด้วย
+const PRICE=93, SHIP=40, FAR=20, MAX_QTY=50;
+const CLOSE="2027-01-19T19:30";
 const BANK={bank:"กสิกรไทย (KBank)",no:"146-8-99781-5",owner:"Vichuda S."};
 const SHEET_URL="https://script.google.com/macros/s/AKfycbwSMQe4phwKkLJOhy0Cky0_LScrPfrcMq6-t1qqQsML9uSleVMxQhUkxrGg61i8lV_TJg/exec";
-/* ==================== */
 
 const $=id=>document.getElementById(id);
 const baht=n=>n.toLocaleString("th-TH")+" บาท";
@@ -216,7 +222,8 @@ const newId=()=>"BAG-"+[...crypto.getRandomValues(new Uint8Array(6))].map(b=>"AB
 const ship=()=>SHIP+($("remote").checked?FAR:0);
 const total=()=>PRICE*qty+ship();
 const amount=()=>{const s=$("amount").value.replace(/[,\s฿]/g,"");return /^\d+(\.\d{1,2})?$/.test(s)?+s:NaN};
-let qty=1,slip="",reading=0,id=newId(),sending=false;   // id เดิมใช้ซ้ำเมื่อกดส่งใหม่ ชีทจะได้ไม่มีแถวซ้ำ
+const closeAt=Date.parse(CLOSE+":00+07:00"),GRACE=30*60e3;
+let qty=1,slip="",reading=0,id=newId(),sending=false;
 
 document.querySelectorAll("[data-price]").forEach(e=>e.textContent=PRICE);
 document.querySelectorAll("[data-ship]").forEach(e=>e.textContent=SHIP);
@@ -246,7 +253,7 @@ function amountHint(){
 }
 function sync(){
   $("qty").textContent=qty;$("minus").disabled=qty<=1;$("plus").disabled=qty>=MAX_QTY;
-  $("sumLab").textContent=`กระเป๋า ${PRICE} × ${qty}`;$("sumBag").textContent=baht(PRICE*qty);$("shipLab").textContent=$("remote").checked?`ค่าส่ง ${SHIP} + ${FAR}`:"ค่าส่ง";$("sumShip").textContent=baht(ship());$("total").textContent=baht(total());
+  $("sumLab").textContent=`กระเป๋า ${PRICE} × ${qty}`;$("sumBag").textContent=baht(PRICE*qty);$("shipLab").textContent=$("remote").checked?`ค่าส่งเหมา ${SHIP} + ${FAR}`:"ค่าส่งเหมา";$("sumShip").textContent=baht(ship());$("total").textContent=baht(total());
   amountHint();
 }
 $("minus").onclick=()=>{qty=Math.max(1,qty-1);sync()};
@@ -287,12 +294,13 @@ drop.addEventListener("drop",e=>takeSlip(e.dataTransfer.files[0]));
 
 $("form").addEventListener("submit",async e=>{
   e.preventDefault();if(sending)return;
+  gate();if($("form").hidden)return;
   const handle=$("name").value.trim().replace(/^@\s*/,""),name="@"+handle,a=amount(),time=$("time").value,phone=$("phone").value.replace(/[\s().-]/g,"").replace(/^\+66/,"0"),address=$("address").value.trim();
   setErr("name",!handle?"ใส่ชื่อ account X ก่อนน้า":/^\w{1,15}$/.test(handle)?"":"ใส่เป็น @username เช่น @3901Mistletoe น้า");
   setErr("phone",!phone?"ใส่เบอร์โทรก่อนน้า":/^0\d{8,9}$/.test(phone)?"":"เบอร์ต้องขึ้นต้นด้วย 0 และมี 9–10 หลัก");
   setErr("address",!address?"ใส่ที่อยู่จัดส่งก่อนน้า":/(^|\D)\d{5}(?!\d)/.test(address)?"":"อย่าลืมรหัสไปรษณีย์ 5 หลักน้า");
   setErr("amount",a>0?"":"ใส่ยอดที่โอนเป็นตัวเลข เช่น "+total());
-  setErr("time",!time?"เลือกวันและเวลาตามสลิป":time>localNow()?"เวลาโอนยังมาไม่ถึง เช็กอีกทีน้า":"");
+  setErr("time",!time?"เลือกวันและเวลาตามสลิป":time>localNow()?"เวลาโอนยังมาไม่ถึง เช็กอีกทีน้า":time.slice(0,16)>CLOSE?"โอนหลังเวลาปิดรับพรี 19:30 น. แล้วค่ะ":"");
   setErr("slip",slip?"":"แนบรูปสลิปก่อนน้า");
   $("formErr").textContent="";
   const bad=["name","phone","address","amount","time","slip"].find(k=>$(k+"Err").textContent);
@@ -303,7 +311,8 @@ $("form").addEventListener("submit",async e=>{
   try{
     const r=await fetch(SHEET_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(order)});
     const j=await r.json();
-    if(!j.ok||j.order!==order.id)throw new Error(j.reason||"unconfirmed");   // ต้องได้เลขออเดอร์กลับมาเท่านั้น ถึงจะนับว่าบันทึกแล้ว
+    if(j.reason==="closed")return closeForm();
+    if(!j.ok||j.order!==order.id)throw new Error(j.reason||"unconfirmed");
     $("doneId").textContent=order.id;
     $("doneTxt").textContent=`${name} · ${order.qty} ใบ · โอน ${baht(a)}`;
     $("form").hidden=true;document.querySelector(".peek").hidden=true;$("done").hidden=false;
@@ -312,11 +321,21 @@ $("form").addEventListener("submit",async e=>{
     $("formErr").textContent="ยังบันทึกออเดอร์ไม่สำเร็จ ข้อมูลยังอยู่ครบ เช็กเน็ตแล้วกดส่งอีกครั้งได้เลย (ไม่ต้องโอนซ้ำนะ)";
   }finally{sending=false;$("go").disabled=false;$("go").textContent="ส่งคำสั่งจอง"}
 });
+function closeForm(){
+  $("form").hidden=$("done").hidden=true;document.querySelector(".peek").hidden=true;$("closed").hidden=false;
+}
+function gate(){
+  const t=Date.now();if(t<closeAt||sending||!$("done").hidden)return;
+  const filling=slip||["name","phone","address","amount","time"].some(k=>$(k).value);
+  if(t>=closeAt+GRACE||!filling)closeForm();
+}
+setInterval(gate,5000);
 $("more").onclick=()=>{
+  if(Date.now()>=closeAt)return closeForm();
   id=newId();qty=1;reading++;$("amount").value=$("time").value="";showSlip("");$("time").max=localNow();sync();
   $("done").hidden=true;$("form").hidden=false;document.querySelector(".peek").hidden=false;$("name").focus();
 };
-sync();
+sync();gate();
 }
 </script>
 </body>
