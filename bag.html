@@ -80,6 +80,8 @@ textarea{min-height:104px;resize:vertical;line-height:1.6}
 .go:disabled{opacity:.65;cursor:progress}
 #formErr{margin-top:14px}
 .done{text-align:center}
+.track{display:inline-block;margin-top:14px;padding:10px 22px;border:2.5px solid var(--hot);border-radius:99px;background:#fff;color:var(--hot);font-weight:700;text-decoration:none}
+.track:hover{background:var(--butter)}
 .done img{width:min(280px,80%);height:auto}
 .done .id{display:inline-block;margin:12px 0;padding:8px 22px;border-radius:99px;background:var(--butter);font-weight:700;font-size:21px}
 .pals{display:flex;justify-content:center;align-items:flex-end;gap:20px;margin-top:38px}
@@ -111,6 +113,7 @@ textarea{min-height:104px;resize:vertical;line-height:1.6}
         <p class="give"><span>รายได้หลังหักค่าใช้จ่าย</span> <span>นำไปสมทบทุน</span><br><b>โปรเจกต์วันเกิดอึนซอกและวอนบิน</b></p>
         <p>ขอบคุณทุกการสนับสนุนนะคะ</p>
       </div>
+      <a class="track" href="status.html">เช็กสถานะออเดอร์</a>
     </section>
 
     <section class="form">
@@ -191,6 +194,7 @@ textarea{min-height:104px;resize:vertical;line-height:1.6}
           <h2>ปิดรับพรีแล้วค่ะ</h2>
           <p>ขอบคุณทุกออเดอร์และทุกการสนับสนุนนะคะ</p>
           <p class="hint">ถ้าโอนแล้วแต่ยังไม่ได้เลขออเดอร์ ทักหาผู้จัดพร้อมสลิปได้เลยค่ะ</p>
+          <a class="track" href="status.html">เช็กสถานะออเดอร์</a>
         </div>
 
         <div class="card done" id="done" tabindex="-1" hidden>
@@ -198,7 +202,8 @@ textarea{min-height:104px;resize:vertical;line-height:1.6}
           <h2>รับออเดอร์แล้ว ขอบคุณน้า</h2>
           <p class="id" id="doneId"></p>
           <p id="doneTxt"></p>
-          <p class="hint">แคปหน้านี้เก็บไว้เป็นหลักฐานได้เลย</p>
+          <p class="hint">แคปหน้านี้เก็บไว้ได้เลย ใช้เลขออเดอร์กับเบอร์โทรเช็กสถานะได้ค่ะ</p>
+          <a class="track" id="doneTrack" href="status.html">เช็กสถานะออเดอร์</a>
           <button class="go" type="button" id="more">สั่งเพิ่มอีกออเดอร์</button>
         </div>
       </div>
@@ -313,7 +318,7 @@ $("form").addEventListener("submit",async e=>{
     const j=await r.json();
     if(j.reason==="closed")return closeForm();
     if(!j.ok||j.order!==order.id)throw new Error(j.reason||"unconfirmed");
-    $("doneId").textContent=order.id;
+    $("doneId").textContent=order.id;$("doneTrack").href="status.html#"+order.id;
     $("doneTxt").textContent=`${name} · ${order.qty} ใบ · โอน ${baht(a)}`;
     $("form").hidden=true;document.querySelector(".peek").hidden=true;$("done").hidden=false;
     $("done").focus({preventScroll:true});$("done").scrollIntoView({block:"center"});
