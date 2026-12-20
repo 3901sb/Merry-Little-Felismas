@@ -37,9 +37,28 @@ input{display:block;width:100%;min-height:50px;padding:10px 16px;font:16px Mali,
 #out{margin-top:32px;display:grid;gap:18px;scroll-margin-top:16px}
 #out:empty{display:none}
 #out:focus{outline:0}
-.order{padding:20px;border:3px solid #fff;border-radius:22px;background:var(--paper)}
+.order{position:relative;overflow:hidden;animation:rise .55s cubic-bezier(.2,.9,.3,1.2) backwards;padding:52px 20px 20px;border:3px solid #fff;border-radius:22px;background:var(--paper)}
 .order h2{display:inline-block;padding:4px 18px;border-radius:99px;background:var(--butter);font:700 20px/1.5 Mali,sans-serif}
 .order .meta{margin-top:6px;color:var(--soft)}
+.top{position:relative;z-index:1;padding-bottom:18px}
+.duo{position:absolute;right:0;bottom:-5px;width:min(48%,230px);display:flex;align-items:flex-end;pointer-events:none}
+.duo img{display:block;width:54%;height:auto}
+.duo img+img{margin-left:-8%}
+.duo img,.pals img{transform-origin:50% 100%;animation:hop 2.6s ease-in-out infinite}
+.duo img+img,.pals img+img{animation-delay:-1.3s}
+.lights{position:absolute;inset:0 0 auto;display:flex}
+.lights i{position:relative;flex:1;height:17px;border-bottom:3px solid var(--mintd);border-radius:0 0 50% 50%}
+.lights i::after{content:"";position:absolute;left:calc(50% - 6px);top:13px;width:12px;height:17px;border-radius:45% 45% 55% 55%;background:var(--c);box-shadow:0 0 10px 2px var(--c);animation:blink 1.8s ease-in-out calc(var(--i)*-.6s) infinite}
+.lights i:nth-child(4n+1){--c:#ff5c8f}.lights i:nth-child(4n+2){--c:#ffd24d}.lights i:nth-child(4n+3){--c:#5fcbb4}.lights i:nth-child(4n){--c:#b79af0}
+.snow{position:absolute;inset:0;pointer-events:none}
+.snow i{position:absolute;top:-20px;width:var(--s);height:var(--s);border-radius:50%;background:#ffd3e3;animation:fall var(--d) linear var(--w) infinite}
+.snow .heart{width:auto;height:auto;background:none;color:#ffb3cf;font:normal 17px/1 sans-serif}
+.parcel{position:relative}
+@keyframes rise{from{opacity:0;transform:translateY(26px) scale(.97)}}
+@keyframes hop{0%,60%,100%{transform:none}10%{transform:scale(1.06,.93)}26%{transform:translateY(-12px) scale(.97,1.04) rotate(-3deg)}42%{transform:scale(1.04,.96)}50%{transform:rotate(2deg)}}
+@keyframes blink{50%{opacity:.35;box-shadow:none}}
+@keyframes fall{to{top:104%;transform:translateX(var(--x)) rotate(160deg)}}
+@keyframes pulse{50%{box-shadow:0 0 0 9px #ffc3da66}}
 .steps{list-style:none;margin-top:16px}
 .steps li{position:relative;padding:0 0 14px 38px;color:var(--soft)}
 .steps li:last-child{padding-bottom:0}
@@ -49,17 +68,17 @@ input{display:block;width:100%;min-height:50px;padding:10px 16px;font:16px Mali,
 .steps .past::before{background:var(--hot);border-color:var(--hot)}
 .steps .past:not(:last-child)::after{background:var(--hot)}
 .steps .now{color:var(--hot);font-weight:700;font-size:19px;line-height:1.4}
-.steps .now::before{background:var(--hot);border-color:var(--hot);box-shadow:0 0 0 5px #ffc3da}
-.flag{margin-top:14px;padding:12px 16px;border-radius:16px;background:#ffe1e5}
-.flag b{display:block;color:#a91d33;font-size:19px}
-.parcel{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:16px;padding:12px 16px;border-radius:16px;background:#d9f2ec}
+.steps .now::before{background:var(--hot);border-color:var(--hot);box-shadow:0 0 0 5px #ffc3da;animation:pulse 1.6s ease-in-out infinite}
+.flat{margin-top:12px;font-weight:700;font-size:19px;color:var(--hot)}
+.parcel{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px;border-radius:16px;background:#d9f2ec}
+.parcel .say{flex:1 0 100%}
 .parcel b{display:block;font-size:19px;overflow-wrap:anywhere}
 .copy{min-height:44px;padding:6px 18px;border:2.5px solid var(--brown);border-radius:99px;background:#fff;color:var(--brown);font:700 15px Mali,sans-serif;cursor:pointer}
 .back{display:block;width:fit-content;margin:34px auto 0;padding:8px;color:#a5235a;font-weight:700}
 footer{padding:22px 16px 26px;background:#fff;text-align:center}
 footer a{display:inline-block;padding:8px;color:var(--hot);font-weight:700;font-size:18px}
 @media(min-width:480px){.card{padding:28px 32px 34px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.snow{display:none}}
 </style>
 </head>
 <body>
@@ -93,30 +112,39 @@ footer a{display:inline-block;padding:8px;color:var(--hot);font-weight:700;font-
 {
 const SHEET_URL="https://script.google.com/macros/s/AKfycbwSMQe4phwKkLJOhy0Cky0_LScrPfrcMq6-t1qqQsML9uSleVMxQhUkxrGg61i8lV_TJg/exec";
 const STEPS=["รอตรวจสลิป","ยืนยันยอดแล้ว","กำลังผลิต","เตรียมจัดส่ง","จัดส่งแล้ว"];
-const NOTE={"ติดต่อผู้จัด":"ออเดอร์นี้มีข้อมูลที่ต้องเช็กเพิ่ม ทักหาผู้จัดพร้อมเลขออเดอร์ได้เลยค่ะ","ยกเลิก":"ถ้าไม่ได้แจ้งยกเลิกไว้ ทักหาผู้จัดพร้อมเลขออเดอร์ได้เลยค่ะ"};
+const SAY={"รอตรวจสลิป":"ได้รับออเดอร์แล้วค่ะ รอผู้จัดตรวจสลิปแป๊บน้า","ยืนยันยอดแล้ว":"ยอดโอนเรียบร้อย รอเริ่มผลิตหลังปิดพรีค่ะ","กำลังผลิต":"กระเป๋ากำลังผลิตอยู่ อดใจรออีกนิดน้า","เตรียมจัดส่ง":"กระเป๋ามาถึงแล้ว กำลังแพ็กส่งให้ค่ะ","จัดส่งแล้ว":"กระเป๋าออกเดินทางแล้ว รอรับได้เลยน้า"};
 const $=id=>document.getElementById(id);
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
 const setErr=(k,m)=>{$(k+"Err").textContent=m;$(k).setAttribute("aria-invalid",!!m)};
 let busy=false;
 
 function card(o){
-  const a=el("article","order"),now=STEPS.indexOf(o.status);
-  a.append(el("h2","",o.order),el("p","meta",[`${o.qty} ใบ`,o.date&&`สั่งเมื่อ ${o.date}`].filter(Boolean).join(" · ")));
-  if(now<0){
-    const f=el("div","flag");f.append(el("b","",o.status));
-    if(NOTE[o.status])f.append(el("span","",NOTE[o.status]));
-    a.append(f);
-  }else{
+  const a=el("article","order"),now=STEPS.indexOf(o.status),top=el("div","top"),duo=el("div","duo");
+  top.append(el("h2","",o.order),el("p","meta",[`${o.qty} ใบ`,o.date&&`สั่งเมื่อ ${o.date}`].filter(Boolean).join(" · ")));
+  [["bunny2",400,540],["moji2",400,552]].forEach(([n,w,h])=>{const i=el("img");i.src=`img/bag/${n}.webp`;i.width=w;i.height=h;i.alt="";duo.append(i)});
+  if(now<0)top.append(el("p","flat",o.status));else{
     const l=el("ol","steps");
     STEPS.forEach((t,i)=>{const li=el("li",i<now?"past":i===now?"now":"",t);if(i===now)li.setAttribute("aria-current","step");l.append(li)});
-    a.append(l);
+    top.append(l);
   }
+  if(now>=0)top.append(duo);
+  const lights=el("div","lights"),snow=el("div","snow");
+  for(let i=0;i<9;i++){const b=el("i");b.style.setProperty("--i",i);lights.append(b)}
+  for(let i=0;i<14;i++){
+    const f=el("i",i%3?"":"heart",i%3?null:"♥\uFE0E");
+    f.style.cssText=`left:${(i*37+6)%97}%;--s:${6+i%4*2}px;--d:${7+i*5%6}s;--w:${-(i*2.3%12)}s;--x:${i%2?16:-16}px`;snow.append(f);
+  }
+  lights.setAttribute("aria-hidden","true");snow.setAttribute("aria-hidden","true");
+  a.append(snow,lights,top);
+  const p=el("div","parcel");
+  p.append(el("p","say",SAY[o.status]||"ขอบคุณที่อุดหนุนน้า"));
   if(o.track){
-    const p=el("div","parcel"),t=el("span","","เลขพัสดุ"),c=el("button","copy","คัดลอก");
+    const t=el("span","","เลขพัสดุ"),c=el("button","copy","คัดลอก");
     t.append(el("b","",o.track));c.type="button";
     c.onclick=async()=>{try{await navigator.clipboard.writeText(o.track);c.textContent="คัดลอกแล้ว"}catch(e){c.textContent="กดค้างที่เลขแทนนะ"}setTimeout(()=>c.textContent="คัดลอก",2000)};
-    p.append(t,c);a.append(p);
+    p.append(t,c);
   }
+  a.append(p);
   return a;
 }
 
@@ -137,7 +165,7 @@ $("form").addEventListener("submit",async e=>{
     else if(!j.ok||!Array.isArray(j.orders))throw new Error(j.reason||"unexpected");
     else if(!j.orders.length)$("msg").textContent="ไม่พบออเดอร์ที่ตรงกัน เช็กเลขออเดอร์หรือชื่อ X และเบอร์โทรที่ใช้ตอนสั่งอีกทีน้า";
     else{
-      $("out").append(...j.orders.map(card));
+      $("out").append(...j.orders.map(card));[...$("out").children].forEach((c,i)=>c.style.animationDelay=Math.min(i,4)*.12+"s");
       $("out").focus({preventScroll:true});$("out").scrollIntoView({block:"start"});
     }
   }catch(err){$("msg").textContent="ตอนนี้เช็กสถานะไม่ได้ เช็กเน็ตแล้วลองอีกครั้งน้า"}
