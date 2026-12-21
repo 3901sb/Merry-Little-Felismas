@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lucky Draw · Merry Little Felismas</title>
+<meta name="description" content="เช็กรางวัล Lucky Draw Merry Little Felismas และส่งที่อยู่รับของรางวัล">
+<meta name="theme-color" content="#ffd0e3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--pink:#ffd0e3;--pink2:#ffe3ee;--hot:#d93a7c;--rose:#ff8fb8;--mintd:#24705c;--butter:#fff3b0;--paper:#fffafc;--brown:#5a3420;--ink:#4a2a1c;--soft:#855a52;--red:#cf2940}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;color:var(--ink);font:16px/1.6 Mali,system-ui,sans-serif;background:repeating-linear-gradient(90deg,var(--pink) 0 56px,var(--pink2) 56px 112px)}
+h1,h2,p,ul{margin:0;padding:0}
+h1,h2{font-family:Lobster,Mali,cursive;font-weight:400;line-height:1.3;text-wrap:balance}
+h1{font-size:clamp(40px,11vw,54px);color:var(--hot);text-align:center}
+h2{font-size:30px;color:var(--mintd)}
+[hidden]{display:none!important}
+.lace{height:46px;background:radial-gradient(circle at 50% 0,#fff 0 25px,transparent 26px) 0 14px/48px 32px repeat-x,linear-gradient(#fff,#fff) 0 0/100% 15px no-repeat}
+.wrap{flex:1;width:min(540px,100% - 32px);margin:0 auto;padding-bottom:44px}
+.pals{display:flex;justify-content:center;align-items:flex-end;gap:12px;margin:8px 0 -12px}
+.pals img{display:block;width:92px;height:auto;transform-origin:50% 100%;animation:hop 2.6s ease-in-out infinite}
+.pals img+img{animation-delay:-1.3s}
+.cane{position:relative;padding:9px;border-radius:30px;background:repeating-linear-gradient(-45deg,#e8475c 0 16px,#fff 16px 32px);box-shadow:0 10px 0 #f7aecb}
+.card{background:var(--paper);border-radius:22px;padding:24px 20px 26px}
+.sub{text-align:center;color:var(--soft)}
+.field{margin-top:18px}
+.field>label,.lab{display:block;font-weight:700;margin-bottom:6px}
+.hint{font-size:14px;color:var(--soft)}
+input[type=text],input[type=tel],input[type=datetime-local],textarea{display:block;width:100%;min-height:50px;padding:10px 16px;font:16px Mali,sans-serif;color:var(--ink);background:#fff;border:2.5px solid #f3a5c4;border-radius:16px}
+textarea{min-height:104px;resize:vertical;line-height:1.6}
+[aria-invalid=true]{border-color:var(--red)!important}
+.err{font-size:14px;font-weight:700;color:var(--red)}
+.err:empty{display:none}
+:is(button,input,textarea,a):focus-visible,.drop:focus-within{outline:3px solid var(--mintd);outline-offset:2px}
+.go{display:block;width:100%;min-height:58px;margin-top:22px;border:0;border-radius:99px;background:var(--hot);color:#fff;font:700 19px Mali,sans-serif;cursor:pointer;box-shadow:0 6px 0 #a5235a;transition:transform .12s,box-shadow .12s}
+.go:hover{background:#c92f70}
+.go:active{transform:translateY(4px);box-shadow:0 2px 0 #a5235a}
+.go:disabled{opacity:.65;cursor:progress}
+.msg{margin-top:14px}
+.win{position:relative;overflow:hidden;margin-top:24px;padding:26px 18px 22px;border-radius:22px;background:var(--butter);text-align:center;animation:pop .6s cubic-bezier(.2,.9,.3,1.3) backwards}
+.win h2{color:var(--hot);font-size:34px}
+.win ul{list-style:none;display:grid;gap:10px;margin-top:12px}
+.win li{position:relative;padding:12px 16px;border-radius:16px;background:#fff;font-weight:700;font-size:18px;line-height:1.4;box-shadow:0 4px 0 #f3d37a;animation:pop .5s cubic-bezier(.2,.9,.3,1.3) backwards}
+.win li::before{content:"🎁 "}
+.win .note{margin-top:14px}
+.ok{background:#d9f2ec}
+.ok h2{color:var(--mintd)}
+.ok li{box-shadow:0 4px 0 #9fd6c8}
+.confetti{position:absolute;inset:0;pointer-events:none}
+.confetti i{position:absolute;top:-14px;width:9px;height:14px;border-radius:2px;background:var(--c);animation:drop var(--d) ease-in var(--w) forwards}
+.sum{margin:20px 0 0;padding:14px 16px;border-radius:18px;background:#d9f2ec}
+.sum div{display:flex;justify-content:space-between;gap:12px;font-weight:700;font-size:19px;color:var(--mintd)}
+.sum dd{margin:0;white-space:nowrap}
+.bank{margin-top:14px;padding:14px 16px;border-radius:18px;background:var(--butter)}
+.bank .no{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-weight:700;font-size:21px}
+.copy{min-height:44px;padding:6px 18px;border:2.5px solid var(--brown);border-radius:99px;background:#fff;color:var(--brown);font:700 15px Mali,sans-serif;cursor:pointer}
+.two{display:grid;gap:0 14px}
+.drop{position:relative;display:flex;align-items:center;justify-content:center;min-height:120px;padding:12px;text-align:center;border:3px dashed #f08bb2;border-radius:18px;background:#fff0f6;cursor:pointer}
+.drop.over{background:var(--butter)}
+.drop input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.drop img{display:block;max-width:100%;max-height:260px;border-radius:10px}
+.drop b{color:var(--hot)}
+#send{margin-top:30px;padding-top:6px;border-top:3px dashed #f7b3cd}
+.done{text-align:center}
+.done img{width:min(260px,80%);height:auto}
+.back{display:block;width:fit-content;margin:34px auto 0;padding:8px;color:#a5235a;font-weight:700}
+footer{padding:22px 16px 26px;background:#fff;text-align:center}
+footer a{display:inline-block;padding:8px;color:var(--hot);font-weight:700;font-size:18px}
+@keyframes hop{0%,60%,100%{transform:none}10%{transform:scale(1.06,.93)}26%{transform:translateY(-12px) scale(.97,1.04) rotate(-3deg)}42%{transform:scale(1.04,.96)}50%{transform:rotate(2deg)}}
+@keyframes pop{from{opacity:0;transform:scale(.85) translateY(14px)}}
+@keyframes drop{to{top:105%;transform:translateX(var(--x)) rotate(540deg)}}
+@media(min-width:480px){.two{grid-template-columns:1fr 1fr}.card{padding:30px 32px 34px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.confetti{display:none}}
+</style>
+</head>
+<body>
+<div class="lace" aria-hidden="true"></div>
+<main class="wrap">
+  <div class="pals" aria-hidden="true"><img src="img/bag/bunny2.webp" width="400" height="540" alt=""><img src="img/bag/moji2.webp" width="400" height="552" alt=""></div>
+  <div class="cane">
+    <div class="card" id="main">
+      <h1>Lucky Draw</h1>
+      <p class="sub">เช็กรางวัล แล้วส่งที่อยู่รับของได้ที่นี่เลย</p>
+
+      <form id="find" novalidate>
+        <div class="field">
+          <label for="q">ชื่อ account X (เช่น @3901Mistletoe)</label>
+          <input id="q" type="text" maxlength="30" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="qErr">
+          <p class="err" id="qErr"></p>
+        </div>
+        <button class="go" id="look">เช็กรางวัล</button>
+        <p class="err msg" id="findMsg" role="alert"></p>
+      </form>
+
+      <section id="result" tabindex="-1" aria-live="polite"></section>
+
+      <form id="send" novalidate hidden>
+        <h2>ส่งที่อยู่รับรางวัล</h2>
+        <p class="hint">โอนค่าส่ง แนบสลิป แล้วกรอกที่อยู่ให้ครบนะคะ</p>
+        <dl class="sum"><div><dt>ค่าส่ง</dt><dd id="shipAmt"></dd></div></dl>
+        <div class="bank" id="bank"></div>
+
+        <div class="field">
+          <label for="name">ชื่อผู้รับ</label>
+          <input id="name" type="text" maxlength="80" autocomplete="name" aria-describedby="nameErr">
+          <p class="err" id="nameErr"></p>
+        </div>
+        <div class="field">
+          <label for="phone">เบอร์โทร</label>
+          <input id="phone" type="tel" maxlength="20" autocomplete="tel" aria-describedby="phoneErr">
+          <p class="err" id="phoneErr"></p>
+        </div>
+        <div class="field">
+          <label for="address">ที่อยู่จัดส่ง</label>
+          <textarea id="address" rows="3" maxlength="400" autocomplete="street-address" aria-describedby="addressHint addressErr"></textarea>
+          <p class="hint" id="addressHint">บ้านเลขที่ ถนน ตำบล อำเภอ จังหวัด และรหัสไปรษณีย์</p>
+          <p class="err" id="addressErr"></p>
+        </div>
+        <div class="two">
+          <div class="field">
+            <label for="amount">ยอดโอน (บาท)</label>
+            <input id="amount" type="text" inputmode="decimal" maxlength="10" autocomplete="off" aria-describedby="amountErr">
+            <p class="err" id="amountErr"></p>
+          </div>
+          <div class="field">
+            <label for="time">วันและเวลาโอน</label>
+            <input id="time" type="datetime-local" aria-describedby="timeErr">
+            <p class="err" id="timeErr"></p>
+          </div>
+        </div>
+        <div class="field">
+          <span class="lab">รูปสลิป</span>
+          <label class="drop" id="drop">
+            <input id="slip" type="file" accept="image/*" aria-label="แนบรูปสลิป" aria-describedby="slipErr">
+            <span id="dropTxt"><b>แตะเพื่อแนบสลิป</b><br><span class="hint">เห็นยอดและเวลาโอนชัด ๆ นะ</span></span>
+            <img id="preview" alt="สลิปที่แนบไว้" hidden>
+          </label>
+          <p class="err" id="slipErr"></p>
+        </div>
+        <button class="go" id="go">ส่งที่อยู่รับรางวัล</button>
+        <p class="err msg" id="sendMsg" role="alert"></p>
+      </form>
+    </div>
+
+    <div class="card done" id="done" tabindex="-1" hidden>
+      <img src="img/bag/gifts.webp" width="640" height="571" alt="">
+      <h2>ได้รับที่อยู่แล้ว ขอบคุณน้า</h2>
+      <p id="doneTxt"></p>
+      <p class="hint">ผู้จัดจะเช็กสลิปแล้วส่งของรางวัลให้นะคะ แคปหน้านี้เก็บไว้ได้เลย</p>
+    </div>
+  </div>
+  <a class="back" href="bag.html">ไปหน้าพรีออเดอร์กระเป๋า</a>
+</main>
+<footer><a href="https://x.com/hashtag/3901UnderTheMistletoe" target="_blank" rel="noopener">❥ #3901UnderTheMistletoe</a></footer>
+
+<script>
+{
+const SHIP=40;
+const BANK={bank:"กสิกรไทย (KBank)",no:"146-8-99781-5",owner:"Vichuda S."};
+const SHEET_URL="https://script.google.com/macros/s/AKfycbwSMQe4phwKkLJOhy0Cky0_LScrPfrcMq6-t1qqQsML9uSleVMxQhUkxrGg61i8lV_TJg/exec";
+
+const $=id=>document.getElementById(id);
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+const baht=n=>n.toLocaleString("th-TH")+" บาท";
+const newId=()=>"LKD-"+[...crypto.getRandomValues(new Uint8Array(6))].map(b=>"ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[b%32]).join("");
+const post=o=>fetch(SHEET_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(o)}).then(r=>r.json());
+const setErr=(k,m)=>{$(k+"Err").textContent=m;$(k).setAttribute("aria-invalid",!!m)};
+const amount=()=>{const s=$("amount").value.replace(/[,\s฿]/g,"");return /^\d+(\.\d{1,2})?$/.test(s)?+s:NaN};
+const localNow=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,16)};
+let who="",id=newId(),slip="",reading=0,busy=false;
+
+$("shipAmt").textContent=baht(SHIP);
+{
+  const line=el("p","",[BANK.bank,BANK.owner].join(" · ")),row=el("div","no"),c=el("button","copy","คัดลอกเลข");
+  c.type="button";
+  c.onclick=async()=>{try{await navigator.clipboard.writeText(BANK.no.replace(/\D/g,""));c.textContent="คัดลอกแล้ว"}catch(e){c.textContent="กดค้างที่เลขแทนนะ"}setTimeout(()=>c.textContent="คัดลอกเลข",2000)};
+  row.append(el("span","",BANK.no),c);$("bank").append(line,row);
+}
+$("time").max=localNow();
+
+function confetti(box){
+  const c=el("div","confetti");c.setAttribute("aria-hidden","true");
+  const C=["#ff5c8f","#5fcbb4","#b79af0","#ffb84d","#fff"];
+  for(let i=0;i<34;i++){const p=el("i");p.style.cssText=`left:${(i*29+3)%98}%;--c:${C[i%5]};--d:${1.6+i%5*.35}s;--w:${i%7*.08}s;--x:${(i%2?1:-1)*(10+i%4*12)}px`;c.append(p)}
+  box.prepend(c);
+}
+function show(prizes,done){
+  const r=$("result");r.replaceChildren();$("send").hidden=true;
+  if(!prizes.length){$("findMsg").textContent="ไม่พบชื่อนี้ในรายชื่อผู้โชคดี เช็กชื่อ X อีกทีน้า";return}
+  const box=el("div",done?"win ok":"win"),ul=el("ul");
+  prizes.forEach((p,i)=>{const li=el("li","",p);li.style.animationDelay=.25+i*.12+"s";ul.append(li)});
+  box.append(el("h2","",done?"ส่งที่อยู่แล้วค่ะ":"ยินดีด้วยน้า!"),el("p","",done?"รางวัลของคุณ":`@${who} ได้รับรางวัล`),ul);
+  if(done)box.append(el("p","hint note","ผู้จัดได้รับที่อยู่แล้ว รอรับของได้เลย ถ้าต้องแก้ที่อยู่ทักหาผู้จัดนะคะ"));
+  else{box.append(el("p","hint note",`โอนค่าส่ง ${SHIP} บาท แล้วกรอกที่อยู่ด้านล่างได้เลยค่ะ`));confetti(box)}
+  r.append(box);$("send").hidden=done;
+  r.focus({preventScroll:true});r.scrollIntoView({block:"start",behavior:"smooth"});
+}
+
+$("q").addEventListener("input",()=>{setErr("q","");$("findMsg").textContent="";if(who){who="";$("result").replaceChildren();$("send").hidden=true}});
+$("find").addEventListener("submit",async e=>{
+  e.preventDefault();if(busy)return;
+  const q=$("q").value.trim().replace(/^@\s*/,"");
+  setErr("q",!q?"ใส่ชื่อ account X ก่อนน้า":/^\w{1,15}$/.test(q)?"":"ใส่เป็น @username เช่น @3901Mistletoe น้า");
+  $("findMsg").textContent="";
+  if($("qErr").textContent)return $("q").focus();
+  busy=true;$("look").disabled=true;$("look").textContent="กำลังเช็ก…";
+  try{
+    const j=await post({action:"draw",q});
+    if(!j.ok||!Array.isArray(j.prizes))throw new Error(j.reason);
+    who=q;show(j.prizes,j.done);
+  }catch(err){$("findMsg").textContent="ตอนนี้เช็กรางวัลไม่ได้ เช็กเน็ตแล้วลองอีกครั้งน้า"}
+  finally{busy=false;$("look").disabled=false;$("look").textContent="เช็กรางวัล"}
+});
+
+async function shrink(file){
+  const url=URL.createObjectURL(file);
+  try{
+    const im=new Image();im.src=url;await im.decode();
+    const s=Math.min(1,1800/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement("canvas");
+    c.width=Math.max(1,Math.round(im.naturalWidth*s));c.height=Math.max(1,Math.round(im.naturalHeight*s));
+    const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+    return c.toDataURL("image/jpeg",.85);
+  }finally{URL.revokeObjectURL(url)}
+}
+function showSlip(data){
+  slip=data;$("preview").hidden=!data;$("dropTxt").hidden=!!data;
+  if(data)$("preview").src=data;else $("preview").removeAttribute("src");
+}
+async function takeSlip(file){
+  if(!file)return;
+  const n=++reading;
+  try{const d=await shrink(file);if(n===reading){showSlip(d);setErr("slip","")}}
+  catch(e){if(n===reading){showSlip("");setErr("slip","เปิดไฟล์นี้ไม่ได้ ลองใช้รูป JPG หรือ PNG หรือแคปหน้าจอสลิปมาแทนนะ")}}
+}
+$("slip").addEventListener("change",e=>{takeSlip(e.target.files[0]);e.target.value=""});
+const drop=$("drop");
+["dragenter","dragover"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add("over")}));
+["dragleave","drop"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove("over")}));
+drop.addEventListener("drop",e=>takeSlip(e.dataTransfer.files[0]));
+["name","phone","address","amount","time"].forEach(k=>$(k).addEventListener("input",()=>setErr(k,"")));
+
+$("send").addEventListener("submit",async e=>{
+  e.preventDefault();if(busy||!who)return;
+  const name=$("name").value.trim(),phone=$("phone").value.replace(/[\s().-]/g,"").replace(/^\+66/,"0"),address=$("address").value.trim(),a=amount(),time=$("time").value;
+  setErr("name",name?"":"ใส่ชื่อผู้รับก่อนน้า");
+  setErr("phone",!phone?"ใส่เบอร์โทรก่อนน้า":/^0\d{8,9}$/.test(phone)?"":"เบอร์ต้องขึ้นต้นด้วย 0 และมี 9–10 หลัก");
+  setErr("address",!address?"ใส่ที่อยู่จัดส่งก่อนน้า":/(^|\D)\d{5}(?!\d)/.test(address)?"":"อย่าลืมรหัสไปรษณีย์ 5 หลักน้า");
+  setErr("amount",a>0?"":"ใส่ยอดที่โอนเป็นตัวเลข เช่น "+SHIP);
+  setErr("time",!time?"เลือกวันและเวลาตามสลิป":time>localNow()?"เวลาโอนยังมาไม่ถึง เช็กอีกทีน้า":"");
+  setErr("slip",slip?"":"แนบรูปสลิปก่อนน้า");
+  $("sendMsg").textContent="";
+  const bad=["name","phone","address","amount","time","slip"].find(k=>$(k+"Err").textContent);
+  if(bad)return $(bad).focus();
+  busy=true;$("go").disabled=true;$("go").textContent="กำลังส่ง รอแป๊บน้า…";
+  try{
+    const j=await post({action:"drawsend",id,q:who,name,phone,address,amount:a,time:time.slice(0,16).replace("T"," "),slip:slip.split(",")[1]});
+    if(j.reason==="done"){show([...$("result").querySelectorAll("li")].map(l=>l.textContent),true);return}
+    if(j.reason==="nowin"){$("sendMsg").textContent="ไม่พบชื่อนี้ในรายชื่อผู้โชคดีแล้ว ทักหาผู้จัดได้เลยค่ะ";return}
+    if(!j.ok||j.id!==id)throw new Error(j.reason||"unconfirmed");
+    $("doneTxt").textContent=`@${who} · ${j.prizes.join(", ")}`;
+    $("main").hidden=true;$("done").hidden=false;$("done").focus({preventScroll:true});$("done").scrollIntoView({block:"center"});
+  }catch(err){$("sendMsg").textContent="ยังส่งไม่สำเร็จ ข้อมูลยังอยู่ครบ เช็กเน็ตแล้วกดส่งอีกครั้งได้เลย (ไม่ต้องโอนซ้ำนะ)"}
+  finally{busy=false;$("go").disabled=false;$("go").textContent="ส่งที่อยู่รับรางวัล"}
+});
+}
+</script>
+</body>
+</html>
