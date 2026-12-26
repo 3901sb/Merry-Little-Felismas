@@ -74,6 +74,10 @@ input{display:block;width:100%;min-height:50px;padding:10px 16px;font:16px Mali,
 .parcel .say{flex:1 0 100%}
 .parcel b{display:block;font-size:19px;overflow-wrap:anywhere}
 .copy{min-height:44px;padding:6px 18px;border:2.5px solid var(--brown);border-radius:99px;background:#fff;color:var(--brown);font:700 15px Mali,sans-serif;cursor:pointer}
+.news{margin:20px 0 6px;padding:18px 20px;border:3px solid #fff;border-radius:22px;background:var(--butter);animation:rise .55s cubic-bezier(.2,.9,.3,1.2) backwards}
+.news h2{font:400 27px/1.3 Lobster,Mali,cursive;color:var(--mintd)}
+.news .steps li{display:flex;justify-content:space-between;gap:12px}
+.news .steps span{flex:none;white-space:nowrap;font-variant-numeric:tabular-nums}
 .back{display:block;width:fit-content;margin:34px auto 0;padding:8px;color:#a5235a;font-weight:700}
 footer{padding:22px 16px 26px;background:#fff;text-align:center}
 footer a{display:inline-block;padding:8px;color:var(--hot);font-weight:700;font-size:18px}
@@ -84,7 +88,8 @@ footer a{display:inline-block;padding:8px;color:var(--hot);font-weight:700;font-
 <body>
 <div class="lace" aria-hidden="true"></div>
 <main class="wrap">
-  <div class="pals" aria-hidden="true"><img src="img/bag/bunny.webp" width="360" height="545" alt=""><img src="img/bag/moji.webp" width="360" height="603" alt=""></div>
+  <section class="news" id="news" hidden><h2>ตอนนี้ถึงไหนแล้ว</h2><ol class="steps" id="progress"></ol></section>
+  <div class="pals" aria-hidden="true"><img src="img/bag/moji.webp" width="360" height="603" alt=""><img src="img/bag/bunny.webp" width="360" height="545" alt=""></div>
   <div class="cane">
     <form class="card" id="form" novalidate>
       <h1>เช็กสถานะออเดอร์</h1>
@@ -122,7 +127,7 @@ function card(o){
   const a=el("article","order"),now=STEPS.indexOf(o.status),top=el("div","top"),duo=el("div","duo");
   top.append(el("h2","",o.order),el("p","meta",[`${o.qty} ใบ`,o.date&&`สั่งเมื่อ ${o.date}`].filter(Boolean).join(" · ")));
   if(o.base)top.append(el("p","meta",`สั่งเพิ่ม ส่งรวมกับ ${o.base}`));
-  [["bunny2",400,540],["moji2",400,552]].forEach(([n,w,h])=>{const i=el("img");i.src=`img/bag/${n}.webp`;i.width=w;i.height=h;i.alt="";duo.append(i)});
+  [["moji2",400,552],["bunny2",400,540]].forEach(([n,w,h])=>{const i=el("img");i.src=`img/bag/${n}.webp`;i.width=w;i.height=h;i.alt="";duo.append(i)});
   if(now<0)top.append(el("p","flat",o.status));else{
     const l=el("ol","steps");
     STEPS.forEach((t,i)=>{const li=el("li",i<now?"past":i===now?"now":"",t);if(i===now)li.setAttribute("aria-current","step");l.append(li)});
@@ -172,6 +177,22 @@ $("form").addEventListener("submit",async e=>{
   }catch(err){$("msg").textContent="ตอนนี้เช็กสถานะไม่ได้ เช็กเน็ตแล้วลองอีกครั้งน้า"}
   finally{busy=false;$("go").disabled=false;$("go").textContent="เช็กสถานะ"}
 });
+
+(async()=>{
+  try{
+    const r=await fetch(SHEET_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:'{"action":"progress"}'}),j=await r.json();
+    if(!j.ok||!Array.isArray(j.steps))return;
+    const most=Math.max(...j.steps.map(s=>s.bags));if(!(most>0))return;
+    const now=j.steps.findIndex(s=>s.bags===most);
+    $("progress").replaceChildren(...j.steps.map((s,i)=>{
+      const li=el("li",i<now?"past":i===now?"now":"",s.name);
+      if(i===now)li.setAttribute("aria-current","step");
+      if(s.bags)li.append(el("span","",s.bags.toLocaleString("th-TH")+" ใบ"));
+      return li;
+    }));
+    $("news").hidden=false;
+  }catch(e){}
+})();
 
 const from=location.hash.slice(1);
 if(/^BAG-[A-Z0-9]{6}$/.test(from)){$("q").value=from;$("phone").focus()}
